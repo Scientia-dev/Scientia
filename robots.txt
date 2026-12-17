@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://scientia-dev.github.io/Scientia/sitemap.xml
