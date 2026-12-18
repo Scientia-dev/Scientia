@@ -22,7 +22,7 @@
 
   <nav class="navbar">
     <button class="logo" onclick="showScreen('home')" aria-label="Scientia home">
-      <span class="logo-mark">∑</span>
+      <span class="logo-mark"∫</span>
       <span class="logo-text">Scientia</span>
     </button>
     <ul class="nav-links">
@@ -47,12 +47,26 @@
   <section id="subjects" class="screen">
     <div class="screen-inner">
       <div class="section-header"><h2>Choose a Subject</h2><p>Four worlds of discovery</p></div>
+      <div class="search-wrap">
+  <input id="simSearch" class="search-input" type="search" placeholder="🔍 Search simulations… (e.g. gravity, quadratic, pH)" autocomplete="off">
+  <button id="searchClear" class="search-clear" onclick="clearSearch()" aria-label="Clear search">✕</button>
+      </div>
       <div class="cards">
         <button class="card math" onclick="showScreen('math')"><div class="card-icon">∫</div><h3>Mathematics</h3><p>General & Higher Math — from fractions to calculus</p><span class="card-count">9 simulations</span></button>
         <button class="card physics" onclick="showScreen('physics')"><div class="card-icon">⚛️</div><h3>Physics</h3><p>Motion, Forces, Energy & Waves</p><span class="card-count">9 simulations</span></button>
         <button class="card chemistry" onclick="showScreen('chemistry')"><div class="card-icon">🧪</div><h3>Chemistry</h3><p>Atoms, Bonds, Reactions & States</p><span class="card-count">9 simulations</span></button>
         <button class="card biology" onclick="showScreen('biology')"><div class="card-icon">🧬</div><h3>Biology</h3><p>Explore life, genetics, and ecosystems</p><span class="card-count">9 simulations</span></button>
-      </div>
+      <!-- ===== SEARCH RESULTS ===== -->
+<section id="searchResults" class="screen">
+  <div class="screen-inner">
+    <button class="back-btn" onclick="clearSearch()">← Back to Subjects</button>
+    <div class="section-header">
+      <h2 id="searchTitle">Search Results</h2>
+      <p id="searchSub">Matching simulations</p>
+    </div>
+    <div id="searchGrid" class="sim-grid"></div>
+    <p id="searchEmpty" class="search-empty" style="display:none;">No simulations found. Try "gravity", "atom", "wave", or "DNA".</p>
+  </div> 
     </div>
   </section>
 
@@ -320,12 +334,12 @@
     <div class="screen-inner">
       <button class="back-btn" onclick="showScreen('home')">← Back Home</button>
       <div class="section-header"><h2>About Scientia</h2></div>
-      <p class="about-text"><strong>Scientia</strong> (Latin for "knowledge") brings world-class interactive simulations into a clean, distraction-free space. Simulations powered by <a href="https://phet.colorado.edu" target="_blank" rel="noopener">PhET Interactive Simulations</a>, University of Colorado Boulder.</p>
+      <p class="about-text"><strong>Scientia</strong> (Latin for "knowledge") brings world-class interactive simulations into a clean, distraction-free space. Simulations powered by <a href="https://phet.colorado.edu" target="_blank" rel="noopener">PhET Interactive Simulations</a>, University of ColoradovalidScreen>
     </div>
   </section>
 
   <footer>
-    <div class="footer-logo">∑ Scientia</div>
+    <div class="footer-logo">∫ Scientia</div>
     <p>© 2026 Scientia · Powered by <a href="https://phet.colorado.edu" target="_blank" rel="noopener">PhET</a></p>
   </footer>
 
@@ -337,8 +351,77 @@
   </div>
 
   <script>
+    // ===== QUICK SEARCH =====
+const searchInput = document.getElementById('simSearch');
+const searchClear = document.getElementById('searchClear');
+
+function getAllSims() {
+  const all = [];
+  ['math','physics','chemistry','biology'].forEach(sub => {
+    const sec = document.getElementById(sub);
+    if (!sec) return;
+    sec.querySelectorAll('.sim-card').forEach(card => {
+      all.push({
+        subject: sub,
+        title: card.querySelector('h3')?.textContent || '',
+        desc: card.querySelector('p')?.textContent || '',
+        html: card.innerHTML,
+        openUrl: card.querySelector('.btn-play')?.getAttribute('onclick')?.match(/'([^']+)'/)?.[1] || ''
+      });
+    });
+  });
+  return all;
+}
+
+function runSearch(q) {
+  q = q.trim().toLowerCase();
+  if (!q) return;
+  const all = getAllSims();
+  const matches = all.filter(s =>
+    s.title.toLowerCase().includes(q) ||
+    s.desc.toLowerCase().includes(q) ||
+    s.subject.toLowerCase().includes(q)
+  );
+
+  const grid = document.getElementById('searchGrid');
+  const empty = document.getElementById('searchEmpty');
+  grid.innerHTML = '';
+
+  if (matches.length === 0) {
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    matches.forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'sim-card';
+      card.innerHTML = m.html;
+      grid.appendChild(card);
+    });
+  }
+
+  document.getElementById('searchTitle').textContent = `Results for "${q}"`;
+  document.getElementById('searchSub').textContent = `${matches.length} simulation${matches.length === 1 ? '' : 's'} found`;
+  showScreen('searchResults');
+}
+
+function clearSearch() {
+  if (searchInput) searchInput.value = '';
+  if (searchClear) searchClear.classList.remove('show');
+  showScreen('subjects');
+}
+
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    const hasText = searchInput.value.trim().length > 0;
+    searchClear.classList.toggle('show', hasText);
+  });
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') runSearch(searchInput.value);
+    e.stopPropagation();
+  });
+}
   const screens=document.querySelectorAll('.screen');
-  const validScreens=['home','subjects','math','physics','chemistry','biology','about'];
+  const validScreens=['home','subjects','math','physics','chemistry','biology','searchResults','about'];
   function showScreen(id){
     if(!validScreens.includes(id))id='home';
     screens.forEach(s=>s.classList.remove('active'));
