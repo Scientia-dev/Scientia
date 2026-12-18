@@ -349,99 +349,104 @@
       <iframe id="modalFrame" src="" allowfullscreen title="Simulation"></iframe>
     </div>
   </div>
+<script>
+const screens = document.querySelectorAll('.screen');
+const validScreens = ['home','subjects','math','physics','chemistry','biology','searchResults','about'];
 
-  <script>
-    // ===== QUICK SEARCH =====
+function showScreen(id) {
+  if (!validScreens.includes(id)) id = 'home';
+  screens.forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) target.classList.add('active');
+  loadSimsFor(id);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (location.hash !== '#' + id) history.pushState({ screen: id }, '', '#' + id);
+  const titles = {
+    home: 'Scientia — Learn Math, Physics, Chemistry & Biology',
+    subjects: 'Subjects · Scientia',
+    math: 'Mathematics · Scientia',
+    physics: 'Physics · Scientia',
+    chemistry: 'Chemistry · Scientia',
+    biology: 'Biology · Scientia',
+    searchResults: 'Search · Scientia',
+    about: 'About · Scientia'
+  };
+  document.title = titles[id] || titles.home;
+}
+
+const simObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const iframe = entry.target;
+      const src = iframe.dataset.src;
+      if (src && !iframe.src) iframe.src = src;
+      simObserver.unobserve(iframe);
+    }
+  });
+}, { rootMargin: '200px' });
+
+function loadSimsFor(screenId) {
+  const screen = document.getElementById(screenId);
+  if (!screen) return;
+  screen.querySelectorAll('iframe[data-src]').forEach(iframe => simObserver.observe(iframe));
+}
+
+function openSim(url) {
+  const modal = document.getElementById('simModal');
+  const frame = document.getElementById('modalFrame');
+  frame.src = url;
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSim() {
+  const modal = document.getElementById('simModal');
+  const frame = document.getElementById('modalFrame');
+  frame.src = '';
+  modal.classList.remove('active');
+  document.body.style.overflow = 'auto';
+}
+
+// ===== SEARCH =====
 const searchInput = document.getElementById('simSearch');
 const searchClear = document.getElementById('searchClear');
+
 function runSearch(q) {
   q = q.trim().toLowerCase();
   if (!q) return;
-  const all = getAllSims();
-  const matches = all.filter(s =>
-    s.title.toLowerCase().includes(q) ||
-    s.desc.toLowerCase().includes(q) ||
-    s.subject.toLowerCase().includes(q)
-  );
 
-  const grid = document.getElementById('searchGrid');
-  const empty = document.getElementById('searchEmpty');
-  grid.innerHTML = '';
-
-  if (matches.length === 0) {
-    empty.style.display = 'block';
-  } else {
-    empty.style.display = 'none';
-    matches.forEach(m => {
-      const card = document.createElement('div');
-      card.className = 'sim-card';
-      card.innerHTML = m.html;
-      grid.appendChild(card);
-
-      // Re-attach observer so the iframe preview loads
-      const iframe = card.querySelector('iframe[data-src]');
-      if (iframe) simObserver.observe(iframe);
-    });
-  }
-
-  document.getElementById('searchTitle').textContent = `Results for "${q}"`;
-  document.getElementById('searchSub').textContent = `${matches.length} simulation${matches.length === 1 ? '' : 's'} found`;
-  showScreen('searchResults');
-}
-function getAllSims() {
-  const all = [];
+  const results = [];
   ['math','physics','chemistry','biology'].forEach(sub => {
     const sec = document.getElementById(sub);
     if (!sec) return;
     sec.querySelectorAll('.sim-card').forEach(card => {
-      all.push({
-        subject: sub,
-        title: card.querySelector('h3')?.textContent || '',
-        desc: card.querySelector('p')?.textContent || '',
-        html: card.innerHTML,
-        openUrl: card.querySelector('.btn-play')?.getAttribute('onclick')?.match(/'([^']+)'/)?.[1] || ''
-      });
+      const title = card.querySelector('h3')?.textContent?.toLowerCase() || '';
+      const desc = card.querySelector('p')?.textContent?.toLowerCase() || '';
+      if (title.includes(q) || desc.includes(q) || sub.includes(q)) {
+        results.push(card);
+      }
     });
   });
-  return all;
-}
-
-function runSearch(q) {
-  q = q.trim().toLowerCase();
-  if (!q) return;
-
-  const all = getAllSims();
-  const matches = all.filter(s =>
-    s.title.toLowerCase().includes(q) ||
-    s.desc.toLowerCase().includes(q) ||
-    s.subject.toLowerCase().includes(q)
-  );
 
   const grid = document.getElementById('searchGrid');
   const empty = document.getElementById('searchEmpty');
   grid.innerHTML = '';
 
-  if (matches.length === 0) {
+  if (results.length === 0) {
     empty.style.display = 'block';
   } else {
     empty.style.display = 'none';
-    matches.forEach(m => {
-      const card = document.createElement('div');
-      card.className = 'sim-card';
-      card.innerHTML = m.html;
-      grid.appendChild(card);
-
-      // Re-attach observer to the newly cloned iframe
-      const iframe = card.querySelector('iframe[data-src]');
-      if (iframe) simObserver.observe(iframe);
+    results.forEach(card => {
+      const clone = card.cloneNode(true);
+      grid.appendChild(clone);
+      const iframe = clone.querySelector('iframe[data-src]');
+      if (iframe) iframe.src = iframe.dataset.src;
     });
   }
 
   document.getElementById('searchTitle').textContent = `Results for "${q}"`;
-  document.getElementById('searchSub').textContent = `${matches.length} simulation${matches.length === 1 ? '' : 's'} found`;
-
+  document.getElementById('searchSub').textContent = `${results.length} simulation${results.length === 1 ? '' : 's'} found`;
   showScreen('searchResults');
-}
 }
 
 function clearSearch() {
@@ -455,91 +460,61 @@ if (searchInput) {
     const hasText = searchInput.value.trim().length > 0;
     searchClear.classList.toggle('show', hasText);
   });
-  searchInput.addEventListener('keydown', (e) => {
+  searchInput.addEventListener('keydown', e => {
     if (e.key === 'Enter') runSearch(searchInput.value);
     e.stopPropagation();
   });
 }
-  const screens=document.querySelectorAll('.screen');
-  const validScreens=['home','subjects','math','physics','chemistry','biology','searchResults','about'];
-  function showScreen(id){
-    if(!validScreens.includes(id))id='home';
-    screens.forEach(s=>s.classList.remove('active'));
-    const target=document.getElementById(id);
-    if(target)target.classList.add('active');
-    loadSimsFor(id);
-    window.scrollTo({top:0,behavior:'smooth'});
-    if(location.hash!=='#'+id)history.pushState({screen:id},'','#'+id);
-    const titles={home:'Scientia — Learn Math, Physics, Chemistry & Biology',subjects:'Subjects · Scientia',math:'Mathematics · Scientia',physics:'Physics · Scientia',chemistry:'Chemistry · Scientia',biology:'Biology · Scientia',about:'About · Scientia'};
-    document.title=titles[id]||titles.home;
-  }
-  const simObserver=new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        const iframe=entry.target;
-        const src=iframe.dataset.src;
-        if(src&&!iframe.src)iframe.src=src;
-        simObserver.unobserve(iframe);
-      }
-    });
-  },{rootMargin:'200px'});
-  function loadSimsFor(screenId){
-    const screen=document.getElementById(screenId);
-    if(!screen)return;
-    screen.querySelectorAll('iframe[data-src]').forEach(iframe=>simObserver.observe(iframe));
-  }
-  function openSim(url){
-    const modal=document.getElementById('simModal');
-    const frame=document.getElementById('modalFrame');
-    frame.src=url;
-    modal.classList.add('active');
-    document.body.style.overflow='hidden';
-  }
-  function closeSim(){
-    const modal=document.getElementById('simModal');
-    const frame=document.getElementById('modalFrame');
-    frame.src='';
-    modal.classList.remove('active');
-    document.body.style.overflow='auto';
-  }
-  window.addEventListener('popstate',(e)=>{
-    const id=(e.state&&e.state.screen)||location.hash.replace('#','')||'home';
-    showScreen(id);
+
+// ===== EVENTS =====
+window.addEventListener('popstate', e => {
+  const id = (e.state && e.state.screen) || location.hash.replace('#', '') || 'home';
+  showScreen(id);
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const initial = location.hash.replace('#', '') || 'home';
+  showScreen(initial);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'Escape') closeSim();
+  if (e.key === '1') showScreen('math');
+  if (e.key === '2') showScreen('physics');
+  if (e.key === '3') showScreen('chemistry');
+  if (e.key === '4') showScreen('biology');
+  if (e.key === 'h' || e.key === 'H') showScreen('home');
+  if (e.key === 's' || e.key === 'S') showScreen('subjects');
+});
+
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.body.classList.add('reduce-motion');
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
   });
-  document.addEventListener('DOMContentLoaded',()=>{
-    const initial=location.hash.replace('#','')||'home';
-    showScreen(initial);
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById('installBtn');
+  if (btn) btn.style.display = 'inline-block';
+});
+
+function installScientia() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => {
+    deferredPrompt = null;
+    const btn = document.getElementById('installBtn');
+    if (btn) btn.style.display = 'none';
   });
-  document.addEventListener('keydown',e=>{
-    if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
-    if(e.key==='Escape')closeSim();
-    if(e.key==='1')showScreen('math');
-    if(e.key==='2')showScreen('physics');
-    if(e.key==='3')showScreen('chemistry');
-    if(e.key==='4')showScreen('biology');
-    if(e.key==='h'||e.key==='H')showScreen('home');
-    if(e.key==='s'||e.key==='S')showScreen('subjects');
-  });
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('reduce-motion');}
-  if('serviceWorker' in navigator){
-    window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
-  }
-  let deferredPrompt=null;
-  window.addEventListener('beforeinstallprompt',e=>{
-    e.preventDefault();
-    deferredPrompt=e;
-    const btn=document.getElementById('installBtn');
-    if(btn)btn.style.display='inline-block';
-  });
-  function installScientia(){
-    if(!deferredPrompt)return;
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(()=>{
-      deferredPrompt=null;
-      const btn=document.getElementById('installBtn');
-      if(btn)btn.style.display='none';
-    });
-  }
-  </script>
+}
+</script>
 </body>
   </html>
