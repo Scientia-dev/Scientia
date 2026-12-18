@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scientia-v14'; // 👈 Bump every time you update files
+const CACHE_NAME = 'scientia-v16'; // 👈 Bump every time you update files
 
 const ASSETS = [
   './',
