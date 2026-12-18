@@ -603,3 +603,18 @@ footer a:hover { text-decoration: underline; }
   .calc-option { font-size: 18px; padding: 14px; }
   .calc-hud { font-size: 12px; }
                          }
+/* ===== TRY THIS TIP ===== */
+.sim-tip {
+  font-size: 12.5px;
+  color: #cbd5e1;
+  background: rgba(59, 130, 246, 0.12);
+  border-left: 3px solid var(--blue);
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+.sim-tip strong {
+  color: #93c5fd;
+  font-weight: 600;
+}
