@@ -376,6 +376,7 @@ function getAllSims() {
 function runSearch(q) {
   q = q.trim().toLowerCase();
   if (!q) return;
+
   const all = getAllSims();
   const matches = all.filter(s =>
     s.title.toLowerCase().includes(q) ||
@@ -396,12 +397,18 @@ function runSearch(q) {
       card.className = 'sim-card';
       card.innerHTML = m.html;
       grid.appendChild(card);
+
+      // Re-attach observer to the newly cloned iframe
+      const iframe = card.querySelector('iframe[data-src]');
+      if (iframe) simObserver.observe(iframe);
     });
   }
 
   document.getElementById('searchTitle').textContent = `Results for "${q}"`;
   document.getElementById('searchSub').textContent = `${matches.length} simulation${matches.length === 1 ? '' : 's'} found`;
+
   showScreen('searchResults');
+}
 }
 
 function clearSearch() {
