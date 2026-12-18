@@ -354,7 +354,40 @@
     // ===== QUICK SEARCH =====
 const searchInput = document.getElementById('simSearch');
 const searchClear = document.getElementById('searchClear');
+function runSearch(q) {
+  q = q.trim().toLowerCase();
+  if (!q) return;
+  const all = getAllSims();
+  const matches = all.filter(s =>
+    s.title.toLowerCase().includes(q) ||
+    s.desc.toLowerCase().includes(q) ||
+    s.subject.toLowerCase().includes(q)
+  );
 
+  const grid = document.getElementById('searchGrid');
+  const empty = document.getElementById('searchEmpty');
+  grid.innerHTML = '';
+
+  if (matches.length === 0) {
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    matches.forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'sim-card';
+      card.innerHTML = m.html;
+      grid.appendChild(card);
+
+      // Re-attach observer so the iframe preview loads
+      const iframe = card.querySelector('iframe[data-src]');
+      if (iframe) simObserver.observe(iframe);
+    });
+  }
+
+  document.getElementById('searchTitle').textContent = `Results for "${q}"`;
+  document.getElementById('searchSub').textContent = `${matches.length} simulation${matches.length === 1 ? '' : 's'} found`;
+  showScreen('searchResults');
+}
 function getAllSims() {
   const all = [];
   ['math','physics','chemistry','biology'].forEach(sub => {
