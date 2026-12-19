@@ -458,14 +458,17 @@
   const screens=document.querySelectorAll('.screen');
   const validScreens=['home','subjects','math','physics','chemistry','biology','searchResults','about'];
 
-  function showScreen(id){
+  // FIX: fromPopstate guard avoids re-push + scroll-jump on Back/Forward
+  function showScreen(id,fromPopstate){
     if(!validScreens.includes(id))id='home';
     screens.forEach(s=>s.classList.remove('active'));
     const target=document.getElementById(id);
     if(target)target.classList.add('active');
     loadSimsFor(id);
-    window.scrollTo({top:0,behavior:'smooth'});
-    if(location.hash!=='#'+id)history.pushState({screen:id},'','#'+id);
+    if(!fromPopstate){
+      window.scrollTo({top:0,behavior:'smooth'});
+      if(location.hash!=='#'+id)history.pushState({screen:id},'','#'+id);
+    }
     const titles={home:'Scientia — Learn Math, Physics, Chemistry & Biology',subjects:'Subjects · Scientia',math:'Mathematics · Scientia',physics:'Physics · Scientia',chemistry:'Chemistry · Scientia',biology:'Biology · Scientia',searchResults:'Search · Scientia',about:'About · Scientia'};
     document.title=titles[id]||titles.home;
   }
@@ -506,9 +509,10 @@
   const searchInput=document.getElementById('simSearch');
   const searchClear=document.getElementById('searchClear');
 
+  // FIX: no eager iframe loading — clones stay on data-src, then get observed
   function runSearch(q){
     q=q.trim().toLowerCase();
-    if(!q)return;
+    if(!q){clearSearch();return;}
     const results=[];
     ['math','physics','chemistry','biology'].forEach(sub=>{
       const sec=document.getElementById(sub);
@@ -522,19 +526,21 @@
     const grid=document.getElementById('searchGrid');
     const empty=document.getElementById('searchEmpty');
     grid.innerHTML='';
-    if(results.length===0){empty.style.display='block';}
-    else{
+    if(results.length===0){
+      empty.style.display='block';
+    }else{
       empty.style.display='none';
       results.forEach(card=>{
         const clone=card.cloneNode(true);
+        const iframe=clone.querySelector('iframe');
+        if(iframe){iframe.removeAttribute('src');iframe.src='';}
         grid.appendChild(clone);
-        const iframe=clone.querySelector('iframe[data-src]');
-        if(iframe)iframe.src=iframe.dataset.src;
       });
     }
     document.getElementById('searchTitle').textContent=`Results for "${q}"`;
     document.getElementById('searchSub').textContent=`${results.length} simulation${results.length===1?'':'s'} found`;
     showScreen('searchResults');
+    grid.querySelectorAll('iframe[data-src]').forEach(f=>simObserver.observe(f));
   }
 
   function clearSearch(){
@@ -565,6 +571,7 @@
     'Membrane Transport':'9-10','Gene Expression Essentials':'9-10','Neuron':'9-10','Bending Light':'9-10'
   };
 
+  // FIX: idempotent, safe to re-run
   function applyGrades(){
     document.querySelectorAll('.sim-card').forEach(card=>{
       const title=card.querySelector('h3')?.textContent?.trim();
@@ -895,6 +902,7 @@
     document.getElementById('quizFeedback').textContent='';
     const nextBtn=document.getElementById('quizNext');
     nextBtn.classList.remove('show');
+    nextBtn.onclick=nextQuizQuestion;
     const optsWrap=document.getElementById('quizOptions');
     optsWrap.innerHTML='';
     const letters=['A','B','C','D'];
@@ -955,18 +963,21 @@
   // ===== EVENTS =====
   window.addEventListener('popstate',e=>{
     const id=(e.state&&e.state.screen)||location.hash.replace('#','')||'home';
-    showScreen(id);
+    showScreen(id,true);
   });
 
   document.addEventListener('DOMContentLoaded',()=>{
     applyGrades();
     const initial=location.hash.replace('#','')||'home';
-    showScreen(initial);
+    showScreen(initial,true);
   });
 
   document.addEventListener('keydown',e=>{
     if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
-    if(e.key==='Escape'){closeSim();closeQuiz();}
+    if(e.key==='Escape'){
+      if(document.getElementById('simModal').classList.contains('active'))closeSim();
+      if(document.getElementById('quizModal').classList.contains('active'))closeQuiz();
+    }
     if(e.key==='1')showScreen('math');
     if(e.key==='2')showScreen('physics');
     if(e.key==='3')showScreen('chemistry');
