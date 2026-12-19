@@ -11,8 +11,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="shortcut icon" href="icon-192.png">
-  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="shortcut icon" href="icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Scientia">
@@ -25,7 +24,7 @@
 
   <nav class="navbar">
     <button class="logo" onclick="showScreen('home')" aria-label="Scientia home">
-      <span class="logo-mark"∫</span>
+      <span class="logo-mark">∑</span>
       <span class="logo-text">Scientia</span>
     </button>
     <ul class="nav-links">
@@ -39,294 +38,383 @@
   <section id="home" class="screen active">
     <div class="hero-content">
       <h1>Learn by <span class="gradient-text">Playing</span></h1>
-      <p>Interactive 2D simulations for Math, Physics, Chemistry & Biology — built for curious minds.</p>
+      <p>48 interactive 2D simulations for Math, Physics, Chemistry & Biology — built for curious minds.</p>
       <button class="btn-primary" onclick="showScreen('subjects')">Start Exploring →</button>
     </div>
-    <div class="hero-bg" aria-hidden="true">
-      <span>π</span><span>⚛</span><span>∑</span><span>∫</span><span>⚗</span><span>∞</span>
-    </div>
+    <div class="hero-bg" aria-hidden="true"><span>π</span><span>⚛</span><span>∑</span><span>∫</span><span>⚗</span><span>∞</span></div>
   </section>
 
   <section id="subjects" class="screen">
     <div class="screen-inner">
       <div class="section-header"><h2>Choose a Subject</h2><p>Four worlds of discovery</p></div>
       <div class="search-wrap">
-  <input id="simSearch" class="search-input" type="search" placeholder="🔍 Search simulations… (e.g. gravity, quadratic, pH)" autocomplete="off">
-  <button id="searchClear" class="search-clear" onclick="clearSearch()" aria-label="Clear search">✕</button>
+        <input id="simSearch" class="search-input" type="search" placeholder="🔍 Search simulations… (e.g. gravity, atom, wave)" autocomplete="off">
+        <button id="searchClear" class="search-clear" onclick="clearSearch()" aria-label="Clear search">✕</button>
       </div>
       <div class="cards">
-        <button class="card math" onclick="showScreen('math')"><div class="card-icon">∫</div><h3>Mathematics</h3><p>General & Higher Math — from fractions to calculus</p><span class="card-count">9 simulations</span></button>
-        <button class="card physics" onclick="showScreen('physics')"><div class="card-icon">⚛️</div><h3>Physics</h3><p>Motion, Forces, Energy & Waves</p><span class="card-count">9 simulations</span></button>
-        <button class="card chemistry" onclick="showScreen('chemistry')"><div class="card-icon">🧪</div><h3>Chemistry</h3><p>Atoms, Bonds, Reactions & States</p><span class="card-count">9 simulations</span></button>
-        <button class="card biology" onclick="showScreen('biology')"><div class="card-icon">🧬</div><h3>Biology</h3><p>Explore life, genetics, and ecosystems</p><span class="card-count">9 simulations</span></button>
-      <!-- ===== SEARCH RESULTS ===== -->
-<section id="searchResults" class="screen">
-  <div class="screen-inner">
-    <button class="back-btn" onclick="clearSearch()">← Back to Subjects</button>
-    <div class="section-header">
-      <h2 id="searchTitle">Search Results</h2>
-      <p id="searchSub">Matching simulations</p>
-    </div>
-    <div id="searchGrid" class="sim-grid"></div>
-    <p id="searchEmpty" class="search-empty" style="display:none;">No simulations found. Try "gravity", "atom", "wave", or "DNA".</p>
-  </div> 
+        <button class="card math" onclick="showScreen('math')"><div class="card-icon">∫</div><h3>Mathematics</h3><p>General & Higher Math — from fractions to calculus</p><span class="card-count">12 simulations</span></button>
+        <button class="card physics" onclick="showScreen('physics')"><div class="card-icon">⚛️</div><h3>Physics</h3><p>Motion, Forces, Energy & Waves</p><span class="card-count">12 simulations</span></button>
+        <button class="card chemistry" onclick="showScreen('chemistry')"><div class="card-icon">🧪</div><h3>Chemistry</h3><p>Atoms, Bonds, Reactions & States</p><span class="card-count">12 simulations</span></button>
+        <button class="card biology" onclick="showScreen('biology')"><div class="card-icon">🧬</div><h3>Biology</h3><p>Explore life, genetics, and ecosystems</p><span class="card-count">12 simulations</span></button>
+      </div>
     </div>
   </section>
 
-  <!-- ===== SCREEN 3: MATH ===== -->
+  <section id="searchResults" class="screen">
+    <div class="screen-inner">
+      <button class="back-btn" onclick="clearSearch()">← Back to Subjects</button>
+      <div class="section-header"><h2 id="searchTitle">Search Results</h2><p id="searchSub">Matching simulations</p></div>
+      <div id="searchGrid" class="sim-grid"></div>
+      <p id="searchEmpty" class="search-empty" style="display:none;">No simulations found. Try "gravity", "atom", "wave", or "DNA".</p>
+    </div>
+  </section>
+
+  <!-- ===== MATH ===== -->
   <section id="math" class="screen">
     <div class="screen-inner">
       <button class="back-btn" onclick="showScreen('subjects')">← Back to Subjects</button>
       <div class="section-header"><h2><span class="header-icon">∫</span> Mathematics Simulations</h2><p>Visualize math like never before</p></div>
+      <div class="grade-filter">
+        <button class="grade-btn active" onclick="filterByGrade('all', this)">All Classes</button>
+        <button class="grade-btn" onclick="filterByGrade('6-8', this)">Class 6–8</button>
+        <button class="grade-btn" onclick="filterByGrade('9-10', this)">Class 9–10</button>
+      </div>
       <div class="sim-grid">
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag math">Math</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/fractions-intro/latest/fractions-intro_en.html" allowfullscreen title="Fractions Intro"></iframe></div>
-          <div class="sim-info"><h3>Fractions Intro</h3><p>Visualize fractions with shapes, number lines, and interactive games.</p><div class="sim-tip"><strong>💡 Try this:</strong> Match the pie slices to the number line and test improper fractions.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/fractions-intro/latest/fractions-intro_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Fractions Intro</h3><p>Visualize fractions with shapes, number lines, and interactive games.</p><div class="sim-tip"><strong>💡 Try this:</strong> Match the pie slices to the number line and test improper fractions.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/fractions-intro/latest/fractions-intro_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Fractions Intro')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag math">Math</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/graphing-lines/latest/graphing-lines_en.html" allowfullscreen title="Graphing Lines"></iframe></div>
-          <div class="sim-info"><h3>Graphing Lines</h3><p>Explore slope-intercept form and graph linear equations.</p><div class="sim-tip"><strong>💡 Try this:</strong> Set slope to negative and watch how the line tilts.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/graphing-lines/latest/graphing-lines_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Graphing Lines</h3><p>Explore slope-intercept form and graph linear equations.</p><div class="sim-tip"><strong>💡 Try this:</strong> Set slope to negative and watch how the line tilts.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/graphing-lines/latest/graphing-lines_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Graphing Lines')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag math">Math</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/area-builder/latest/area-builder_en.html" allowfullscreen title="Area Builder"></iframe></div>
-          <div class="sim-info"><h3>Area Builder</h3><p>Build shapes and explore the relationship between area and perimeter.</p><div class="sim-tip"><strong>💡 Try this:</strong> Build two shapes with the same area but different perimeters.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/area-builder/latest/area-builder_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Area Builder</h3><p>Build shapes and explore the relationship between area and perimeter.</p><div class="sim-tip"><strong>💡 Try this:</strong> Build two shapes with the same area but different perimeters.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/area-builder/latest/area-builder_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Area Builder')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag math">Math</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/graphing-quadratics/latest/graphing-quadratics_en.html" allowfullscreen title="Graphing Quadratics"></iframe></div>
-          <div class="sim-info"><h3>Graphing Quadratics</h3><p>Discover how a, b, and c change the shape of a parabola.</p><div class="sim-tip"><strong>💡 Try this:</strong> Make 'a' negative to flip the parabola upside down.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/graphing-quadratics/latest/graphing-quadratics_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Graphing Quadratics</h3><p>Discover how a, b, and c change the shape of a parabola.</p><div class="sim-tip"><strong>💡 Try this:</strong> Make 'a' negative to flip the parabola upside down.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/graphing-quadratics/latest/graphing-quadratics_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Graphing Quadratics')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag math">Math</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/trig-tour/latest/trig-tour_en.html" allowfullscreen title="Trig Tour"></iframe></div>
-          <div class="sim-info"><h3>Trig Tour</h3><p>Explore sine, cosine, and tangent on the unit circle.</p><div class="sim-tip"><strong>💡 Try this:</strong> Rotate to 90° and 180° to see where sine and cosine hit 1 or 0.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/trig-tour/latest/trig-tour_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Trig Tour</h3><p>Explore sine, cosine, and tangent on the unit circle.</p><div class="sim-tip"><strong>💡 Try this:</strong> Rotate to 90° and 180° to see where sine and cosine hit 1 or 0.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/trig-tour/latest/trig-tour_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Trig Tour')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag math">Math</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/function-builder/latest/function-builder_en.html" allowfullscreen title="Function Builder"></iframe></div>
-          <div class="sim-info"><h3>Function Builder</h3><p>Play with functions by feeding numbers and watching outputs change.</p><div class="sim-tip"><strong>💡 Try this:</strong> Put a number in and guess the hidden rule for the machine.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/function-builder/latest/function-builder_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Function Builder</h3><p>Play with functions by feeding numbers and watching outputs change.</p><div class="sim-tip"><strong>💡 Try this:</strong> Put a number in and guess the hidden rule for the machine.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/function-builder/latest/function-builder_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Function Builder')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag math">Math</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html" allowfullscreen title="Calculus Grapher"></iframe></div>
-          <div class="sim-info"><h3>Calculus Grapher</h3><p>Draw a function and instantly see its derivative and integral graphs.</p><div class="sim-tip"><strong>💡 Try this:</strong> Draw a wave and watch how the derivative shifts by 90°.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Calculus Grapher</h3><p>Draw a function and instantly see its derivative and integral graphs.</p><div class="sim-tip"><strong>💡 Try this:</strong> Draw a wave and watch how the derivative shifts by 90°.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Calculus Grapher')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag math">Math</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/curve-fitting/latest/curve-fitting_en.html" allowfullscreen title="Curve Fitting"></iframe></div>
-          <div class="sim-info"><h3>Curve Fitting</h3><p>Adjust a curve to match data points and see how changes affect the fit.</p><div class="sim-tip"><strong>💡 Try this:</strong> Try fitting a straight line vs. a quadratic to the same points.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/curve-fitting/latest/curve-fitting_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Curve Fitting</h3><p>Adjust a curve to match data points and see how changes affect the fit.</p><div class="sim-tip"><strong>💡 Try this:</strong> Try fitting a straight line vs. a quadratic to the same points.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/curve-fitting/latest/curve-fitting_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Curve Fitting')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag math">Math</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_en.html" allowfullscreen title="Vector Addition"></iframe></div>
-          <div class="sim-info"><h3>Vector Addition</h3><p>Explore vectors in 1D or 2D and discover how vectors add together.</p><div class="sim-tip"><strong>💡 Try this:</strong> Place two vectors at 90° and compare the sum to Pythagoras.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Vector Addition</h3><p>Explore vectors in 1D or 2D and discover how vectors add together.</p><div class="sim-tip"><strong>💡 Try this:</strong> Place two vectors at 90° and compare the sum to Pythagoras.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Vector Addition')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag math">Math</span></div>
+          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/equality-explorer/latest/equality-explorer_en.html" allowfullscreen title="Equality Explorer"></iframe></div>
+          <div class="sim-info"><h3>Equality Explorer</h3><p>Explore concepts of equality and solve equations visually.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add the same amount to both sides and see the balance stay equal.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/equality-explorer/latest/equality-explorer_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Equality Explorer')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag math">Math</span></div>
+          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/ratio-and-proportion/latest/ratio-and-proportion_en.html" allowfullscreen title="Ratio and Proportion"></iframe></div>
+          <div class="sim-info"><h3>Ratio and Proportion</h3><p>Play with ratios using ingredients, numbers, and visuals.</p><div class="sim-tip"><strong>💡 Try this:</strong> Double the recipe in the sim and watch how ratios stay the same.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/ratio-and-proportion/latest/ratio-and-proportion_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Ratio and Proportion')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag math">Math</span></div>
+          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/number-line-integers/latest/number-line-integers_en.html" allowfullscreen title="Number Line Integers"></iframe></div>
+          <div class="sim-info"><h3>Number Line: Integers</h3><p>Explore positive and negative numbers on a number line.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add negative numbers and see which way the arrow moves.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/number-line-integers/latest/number-line-integers_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Number Line: Integers')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- ===== SCREEN 4: PHYSICS ===== -->
+  <!-- ===== PHYSICS ===== -->
   <section id="physics" class="screen">
     <div class="screen-inner">
       <button class="back-btn" onclick="showScreen('subjects')">← Back to Subjects</button>
       <div class="section-header"><h2>⚛️ Physics Simulations</h2><p>Play with the laws of the universe</p></div>
+      <div class="grade-filter">
+        <button class="grade-btn active" onclick="filterByGrade('all', this)">All Classes</button>
+        <button class="grade-btn" onclick="filterByGrade('6-8', this)">Class 6–8</button>
+        <button class="grade-btn" onclick="filterByGrade('9-10', this)">Class 9–10</button>
+      </div>
       <div class="sim-grid">
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag physics">Physics</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_en.html" allowfullscreen title="Projectile Motion"></iframe></div>
-          <div class="sim-info"><h3>Projectile Motion</h3><p>Launch objects and see how gravity, angle, and speed affect the path.</p><div class="sim-tip"><strong>💡 Try this:</strong> Find the angle that gives the farthest range (hint: try 45°).</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Projectile Motion</h3><p>Launch objects and see how gravity, angle, and speed affect the path.</p><div class="sim-tip"><strong>💡 Try this:</strong> Find the angle that gives the farthest range (hint: try 45°).</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Projectile Motion')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag physics">Physics</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_en.html" allowfullscreen title="Energy Skate Park"></iframe></div>
-          <div class="sim-info"><h3>Energy Skate Park</h3><p>Explore conservation of energy as a skater moves along tracks.</p><div class="sim-tip"><strong>💡 Try this:</strong> Turn friction off and watch kinetic & potential energy trade places.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Energy Skate Park</h3><p>Explore conservation of energy as a skater moves along tracks.</p><div class="sim-tip"><strong>💡 Try this:</strong> Turn friction off and watch kinetic & potential energy trade places.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Energy Skate Park')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag physics">Physics</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html" allowfullscreen title="Circuit Construction Kit"></iframe></div>
-          <div class="sim-info"><h3>Circuit Construction Kit</h3><p>Build circuits with batteries, resistors, and light bulbs.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add a second bulb in series vs. parallel and see which is brighter.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Circuit Construction Kit</h3><p>Build circuits with batteries, resistors, and light bulbs.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add a second bulb in series vs. parallel and see which is brighter.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Circuit Construction Kit')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag physics">Physics</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_en.html" allowfullscreen title="Pendulum Lab"></iframe></div>
-          <div class="sim-info"><h3>Pendulum Lab</h3><p>Discover how length, mass, and gravity affect a pendulum's swing.</p><div class="sim-tip"><strong>💡 Try this:</strong> Does mass change the swing time? Test it!</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Pendulum Lab</h3><p>Discover how length, mass, and gravity affect a pendulum's swing.</p><div class="sim-tip"><strong>💡 Try this:</strong> Does mass change the swing time? Test it!</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Pendulum Lab')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag physics">Physics</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_en.html" allowfullscreen title="Wave on a String"></iframe></div>
-          <div class="sim-info"><h3>Wave on a String</h3><p>Watch waves travel, reflect, and interfere on a vibrating string.</p><div class="sim-tip"><strong>💡 Try this:</strong> Switch to 'Pulse' and watch the wave bounce off the fixed end.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Wave on a String</h3><p>Watch waves travel, reflect, and interfere on a vibrating string.</p><div class="sim-tip"><strong>💡 Try this:</strong> Switch to 'Pulse' and watch the wave bounce off the fixed end.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Wave on a String')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag physics">Physics</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_en.html" allowfullscreen title="Gravity and Orbits"></iframe></div>
-          <div class="sim-info"><h3>Gravity & Orbits</h3><p>Move the sun, earth, and moon to see how gravity shapes orbits.</p><div class="sim-tip"><strong>💡 Try this:</strong> Increase the Earth's mass and watch how the Moon's orbit speeds up.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Gravity & Orbits</h3><p>Move the sun, earth, and moon to see how gravity shapes orbits.</p><div class="sim-tip"><strong>💡 Try this:</strong> Increase the Earth's mass and watch how the Moon's orbit speeds up.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Gravity & Orbits')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag physics">Physics</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/masses-and-springs/latest/masses-and-springs_en.html" allowfullscreen title="Masses and Springs"></iframe></div>
-          <div class="sim-info"><h3>Masses & Springs</h3><p>Hang masses on springs and explore Hooke's law and oscillation.</p><div class="sim-tip"><strong>💡 Try this:</strong> Double the mass — how much farther does the spring stretch?</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/masses-and-springs/latest/masses-and-springs_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Masses & Springs</h3><p>Hang masses on springs and explore Hooke's law and oscillation.</p><div class="sim-tip"><strong>💡 Try this:</strong> Double the mass — how much farther does the spring stretch?</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/masses-and-springs/latest/masses-and-springs_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Masses & Springs')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag physics">Physics</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_en.html" allowfullscreen title="Hooke's Law"></iframe></div>
-          <div class="sim-info"><h3>Hooke's Law</h3><p>Explore the relationship between force and spring stretch.</p><div class="sim-tip"><strong>💡 Try this:</strong> Plot Force vs. Displacement — what shape do you get?</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Hooke's Law</h3><p>Explore the relationship between force and spring stretch.</p><div class="sim-tip"><strong>💡 Try this:</strong> Plot Force vs. Displacement — what shape do you get?</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz(&quot;Hooke's Law&quot;)">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag physics">Physics</span></div>
-          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/faradays-electromagnetic-lab/latest/faradays-electromagnetic-lab_en.html" allowfullscreen title="Faraday's Electromagnetic Lab"></iframe></div>
-          <div class="sim-info"><h3>Faraday's Lab</h3><p>Investigate electromagnetic induction with a bar magnet and coil.</p><div class="sim-tip"><strong>💡 Try this:</strong> Move the magnet faster through the coil — see how voltage jumps.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/faradays-electromagnetic-lab/latest/faradays-electromagnetic-lab_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/faradays-electromagnetic-lab/latest/faradays-electromagnetic-lab_en.html" allowfullscreen title="Faraday's Lab"></iframe></div>
+          <div class="sim-info"><h3>Faraday's Lab</h3><p>Investigate electromagnetic induction with a bar magnet and coil.</p><div class="sim-tip"><strong>💡 Try this:</strong> Move the magnet faster through the coil — see how voltage jumps.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/faradays-electromagnetic-lab/latest/faradays-electromagnetic-lab_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz(&quot;Faraday's Lab&quot;)">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag physics">Physics</span></div>
+          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html" allowfullscreen title="Forces and Motion: Basics"></iframe></div>
+          <div class="sim-info"><h3>Forces and Motion: Basics</h3><p>Explore forces, friction, and motion in an interactive playground.</p><div class="sim-tip"><strong>💡 Try this:</strong> Push a heavy crate and compare it with a lighter crate.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Forces and Motion: Basics')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag physics">Physics</span></div>
+          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/waves-intro/latest/waves-intro_en.html" allowfullscreen title="Waves Intro"></iframe></div>
+          <div class="sim-info"><h3>Waves Intro</h3><p>See how waves form and behave in water, sound, and light.</p><div class="sim-tip"><strong>💡 Try this:</strong> Increase frequency and observe how the wavelength changes.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/waves-intro/latest/waves-intro_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Waves Intro')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag physics">Physics</span></div>
+          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_en.html" allowfullscreen title="Circuit Kit: AC"></iframe></div>
+          <div class="sim-info"><h3>Circuit Kit: AC</h3><p>Build AC and DC circuits with capacitors, inductors, and bulbs.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add a capacitor and see how it changes the current flow.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Circuit Kit: AC')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- ===== SCREEN 5: CHEMISTRY ===== -->
+  <!-- ===== CHEMISTRY ===== -->
   <section id="chemistry" class="screen">
     <div class="screen-inner">
       <button class="back-btn" onclick="showScreen('subjects')">← Back to Subjects</button>
       <div class="section-header"><h2>🧪 Chemistry Simulations</h2><p>See chemistry in action</p></div>
+      <div class="grade-filter">
+        <button class="grade-btn active" onclick="filterByGrade('all', this)">All Classes</button>
+        <button class="grade-btn" onclick="filterByGrade('6-8', this)">Class 6–8</button>
+        <button class="grade-btn" onclick="filterByGrade('9-10', this)">Class 9–10</button>
+      </div>
       <div class="sim-grid">
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag chemistry">Chemistry</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html" allowfullscreen title="Build an Atom"></iframe></div>
-          <div class="sim-info"><h3>Build an Atom</h3><p>Add protons, neutrons, and electrons to build atoms and identify elements.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add a proton and watch the element change on the periodic table.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Build an Atom</h3><p>Add protons, neutrons, and electrons to build atoms and identify elements.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add a proton and watch the element change on the periodic table.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Build an Atom')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag chemistry">Chemistry</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_en.html" allowfullscreen title="States of Matter"></iframe></div>
-          <div class="sim-info"><h3>States of Matter</h3><p>See how atoms and molecules behave in solid, liquid, and gas states.</p><div class="sim-tip"><strong>💡 Try this:</strong> Cool a gas down to see it condense into liquid and freeze.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>States of Matter</h3><p>See how atoms and molecules behave in solid, liquid, and gas states.</p><div class="sim-tip"><strong>💡 Try this:</strong> Cool a gas down to see it condense into liquid and freeze.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('States of Matter')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag chemistry">Chemistry</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_en.html" allowfullscreen title="pH Scale"></iframe></div>
-          <div class="sim-info"><h3>pH Scale</h3><p>Test everyday liquids to see if they are acidic, basic, or neutral.</p><div class="sim-tip"><strong>💡 Try this:</strong> Dilute an acid with water and watch the pH move toward 7.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>pH Scale</h3><p>Test everyday liquids to see if they are acidic, basic, or neutral.</p><div class="sim-tip"><strong>💡 Try this:</strong> Dilute an acid with water and watch the pH move toward 7.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('pH Scale')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag chemistry">Chemistry</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_en.html" allowfullscreen title="Balancing Equations"></iframe></div>
-          <div class="sim-info"><h3>Balancing Equations</h3><p>Balance chemical equations like a pro with interactive tools.</p><div class="sim-tip"><strong>💡 Try this:</strong> Balance water formation (H₂ + O₂ → H₂O) visually.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Balancing Equations</h3><p>Balance chemical equations like a pro with interactive tools.</p><div class="sim-tip"><strong>💡 Try this:</strong> Balance water formation (H₂ + O₂ → H₂O) visually.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Balancing Equations')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag chemistry">Chemistry</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_en.html" allowfullscreen title="Molecule Shapes"></iframe></div>
-          <div class="sim-info"><h3>Molecule Shapes</h3><p>Explore 3D molecular geometry with interactive models.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add a lone pair and watch the bond angle shrink.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Molecule Shapes</h3><p>Explore 3D molecular geometry with interactive models.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add a lone pair and watch the bond angle shrink.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Molecule Shapes')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag chemistry">Chemistry</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_en.html" allowfullscreen title="Build a Molecule"></iframe></div>
-          <div class="sim-info"><h3>Build a Molecule</h3><p>Combine atoms to create molecules and learn chemical bonding.</p><div class="sim-tip"><strong>💡 Try this:</strong> Collect atoms to build CO₂ and H₂O.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Build a Molecule</h3><p>Combine atoms to create molecules and learn chemical bonding.</p><div class="sim-tip"><strong>💡 Try this:</strong> Collect atoms to build CO₂ and H₂O.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Build a Molecule')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag chemistry">Chemistry</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/concentration/latest/concentration_en.html" allowfullscreen title="Concentration"></iframe></div>
-          <div class="sim-info"><h3>Concentration</h3><p>Explore molarity by adding solute, water, and draining the solution.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add water to lower molarity, then evaporate to raise it.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/concentration/latest/concentration_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Concentration</h3><p>Explore molarity by adding solute, water, and draining the solution.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add water to lower molarity, then evaporate to raise it.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/concentration/latest/concentration_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Concentration')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag chemistry">Chemistry</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/molecule-polarity/latest/molecule-polarity_en.html" allowfullscreen title="Molecule Polarity"></iframe></div>
-          <div class="sim-info"><h3>Molecule Polarity</h3><p>See how changing atoms affects the polarity of a molecule.</p><div class="sim-tip"><strong>💡 Try this:</strong> Swap an atom to change the bond dipole and watch the electron cloud shift.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/molecule-polarity/latest/molecule-polarity_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Molecule Polarity</h3><p>See how changing atoms affects the polarity of a molecule.</p><div class="sim-tip"><strong>💡 Try this:</strong> Swap an atom to change the bond dipole and watch the electron cloud shift.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/molecule-polarity/latest/molecule-polarity_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Molecule Polarity')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag chemistry">Chemistry</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions_en.html" allowfullscreen title="Acid-Base Solutions"></iframe></div>
-          <div class="sim-info"><h3>Acid-Base Solutions</h3><p>Test the pH of common solutions and see the ions in action.</p><div class="sim-tip"><strong>💡 Try this:</strong> Compare strong vs. weak acid at the same concentration.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Acid-Base Solutions</h3><p>Test the pH of common solutions and see the ions in action.</p><div class="sim-tip"><strong>💡 Try this:</strong> Compare strong vs. weak acid at the same concentration.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Acid-Base Solutions')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag chemistry">Chemistry</span></div>
+          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/molecules-and-light/latest/molecules-and-light_en.html" allowfullscreen title="Molecules and Light"></iframe></div>
+          <div class="sim-info"><h3>Molecules and Light</h3><p>See how different wavelengths of light interact with molecules.</p><div class="sim-tip"><strong>💡 Try this:</strong> Shine infrared light at CO₂ vs. N₂ and see which absorbs.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/molecules-and-light/latest/molecules-and-light_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Molecules and Light')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag chemistry">Chemistry</span></div>
+          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/under-pressure/latest/under-pressure_en.html" allowfullscreen title="Under Pressure"></iframe></div>
+          <div class="sim-info"><h3>Under Pressure</h3><p>Explore pressure, depth, and fluid behavior with interactive tanks.</p><div class="sim-tip"><strong>💡 Try this:</strong> Change fluid depth and watch the pressure gauge rise.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/under-pressure/latest/under-pressure_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Under Pressure')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag chemistry">Chemistry</span></div>
+          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_en.html" allowfullscreen title="Greenhouse Effect"></iframe></div>
+          <div class="sim-info"><h3>Greenhouse Effect</h3><p>See how greenhouse gases trap heat in the atmosphere.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add more CO₂ and watch the thermometer climb.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Greenhouse Effect')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- ===== SCREEN 6: BIOLOGY ===== -->
+  <!-- ===== BIOLOGY ===== -->
   <section id="biology" class="screen">
     <div class="screen-inner">
       <button class="back-btn" onclick="showScreen('subjects')">← Back to Subjects</button>
       <div class="section-header"><h2>🧬 Biology Simulations</h2><p>Explore life from molecules to ecosystems</p></div>
+      <div class="grade-filter">
+        <button class="grade-btn active" onclick="filterByGrade('all', this)">All Classes</button>
+        <button class="grade-btn" onclick="filterByGrade('6-8', this)">Class 6–8</button>
+        <button class="grade-btn" onclick="filterByGrade('9-10', this)">Class 9–10</button>
+      </div>
       <div class="sim-grid">
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag biology">Biology</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/density/latest/density_en.html" allowfullscreen title="Density"></iframe></div>
-          <div class="sim-info"><h3>Density</h3><p>Explore mass, volume, and density by sinking and floating objects.</p><div class="sim-tip"><strong>💡 Try this:</strong> Change the fluid density until an object just floats.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/density/latest/density_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Density</h3><p>Explore mass, volume, and density by sinking and floating objects.</p><div class="sim-tip"><strong>💡 Try this:</strong> Change the fluid density until an object just floats.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/density/latest/density_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Density')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag biology">Biology</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_en.html" allowfullscreen title="Membrane Transport"></iframe></div>
-          <div class="sim-info"><h3>Membrane Transport</h3><p>Insert channels into a cell membrane and see how particles move.</p><div class="sim-tip"><strong>💡 Try this:</strong> Open a gated channel and watch ions rush across the membrane.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Membrane Transport</h3><p>Insert channels into a cell membrane and see how particles move.</p><div class="sim-tip"><strong>💡 Try this:</strong> Open a gated channel and watch ions rush across the membrane.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Membrane Transport')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag biology">Biology</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/gene-expression-essentials/latest/gene-expression-essentials_en.html" allowfullscreen title="Gene Expression Essentials"></iframe></div>
-          <div class="sim-info"><h3>Gene Expression Essentials</h3><p>Build a gene network and explore how genes control cell functions.</p><div class="sim-tip"><strong>💡 Try this:</strong> Increase the mRNA count and watch proteins multiply.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/gene-expression-essentials/latest/gene-expression-essentials_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Gene Expression Essentials</h3><p>Build a gene network and explore how genes control cell functions.</p><div class="sim-tip"><strong>💡 Try this:</strong> Increase the mRNA count and watch proteins multiply.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/gene-expression-essentials/latest/gene-expression-essentials_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Gene Expression Essentials')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag biology">Biology</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_en.html" allowfullscreen title="Natural Selection"></iframe></div>
-          <div class="sim-info"><h3>Natural Selection</h3><p>Explore how mutations and environmental factors drive evolution.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add a wolf predator and watch how the bunny population adapts.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Natural Selection</h3><p>Explore how mutations and environmental factors drive evolution.</p><div class="sim-tip"><strong>💡 Try this:</strong> Add a wolf predator and watch how the bunny population adapts.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Natural Selection')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag biology">Biology</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/neuron/latest/neuron_en.html" allowfullscreen title="Neuron"></iframe></div>
-          <div class="sim-info"><h3>Neuron</h3><p>Stimulate a neuron and observe ions moving across the membrane.</p><div class="sim-tip"><strong>💡 Try this:</strong> Trigger a stimulus and watch Na⁺ and K⁺ channels fire.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/neuron/latest/neuron_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Neuron</h3><p>Stimulate a neuron and observe ions moving across the membrane.</p><div class="sim-tip"><strong>💡 Try this:</strong> Trigger a stimulus and watch Na⁺ and K⁺ channels fire.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/neuron/latest/neuron_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Neuron')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag biology">Biology</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/molecule-polarity/latest/molecule-polarity_en.html" allowfullscreen title="Molecule Polarity"></iframe></div>
-          <div class="sim-info"><h3>Molecule Polarity</h3><p>See how changing atoms affects the polarity of a molecule.</p><div class="sim-tip"><strong>💡 Try this:</strong> Drag the electronegativity slider and watch the bond become polar.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/molecule-polarity/latest/molecule-polarity_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Molecule Polarity</h3><p>See how changing atoms affects the polarity of a molecule.</p><div class="sim-tip"><strong>💡 Try this:</strong> Drag the electronegativity slider and watch the bond become polar.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/molecule-polarity/latest/molecule-polarity_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Molecule Polarity')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag biology">Biology</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_en.html" allowfullscreen title="pH Scale"></iframe></div>
-          <div class="sim-info"><h3>pH Scale</h3><p>Test everyday liquids to see if they are acidic, basic, or neutral.</p><div class="sim-tip"><strong>💡 Try this:</strong> Guess the pH of coffee or soap before testing it!</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>pH Scale</h3><p>Test everyday liquids to see if they are acidic, basic, or neutral.</p><div class="sim-tip"><strong>💡 Try this:</strong> Guess the pH of coffee or soap before testing it!</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('pH Scale')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag biology">Biology</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/color-vision/latest/color-vision_en.html" allowfullscreen title="Color Vision"></iframe></div>
-          <div class="sim-info"><h3>Color Vision</h3><p>Explore how our eyes perceive different colors of light.</p><div class="sim-tip"><strong>💡 Try this:</strong> Shine red + green light together — what color do you see?</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/color-vision/latest/color-vision_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Color Vision</h3><p>Explore how our eyes perceive different colors of light.</p><div class="sim-tip"><strong>💡 Try this:</strong> Shine red + green light together — what color do you see?</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/color-vision/latest/color-vision_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Color Vision')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
         <div class="sim-card">
           <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag biology">Biology</span></div>
           <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/molecules-and-light/latest/molecules-and-light_en.html" allowfullscreen title="Molecules and Light"></iframe></div>
-          <div class="sim-info"><h3>Molecules and Light</h3><p>See how different wavelengths of light interact with molecules.</p><div class="sim-tip"><strong>💡 Try this:</strong> Shine infrared light at CO₂ vs. N₂ and see which absorbs.</div><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/molecules-and-light/latest/molecules-and-light_en.html')">▶ Launch on Scientia</button><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+          <div class="sim-info"><h3>Molecules and Light</h3><p>See how different wavelengths of light interact with molecules.</p><div class="sim-tip"><strong>💡 Try this:</strong> Shine infrared light at CO₂ vs. N₂ and see which absorbs.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/molecules-and-light/latest/molecules-and-light_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Molecules and Light')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag biology">Biology</span></div>
+          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/eating-and-exercise/latest/eating-and-exercise_en.html" allowfullscreen title="Eating & Exercise"></iframe></div>
+          <div class="sim-info"><h3>Eating & Exercise</h3><p>Explore how diet and activity affect weight and energy balance.</p><div class="sim-tip"><strong>💡 Try this:</strong> Increase exercise and watch calories burn faster.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/eating-and-exercise/latest/eating-and-exercise_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Eating & Exercise')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag biology">Biology</span></div>
+          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/bending-light/latest/bending-light_en.html" allowfullscreen title="Bending Light"></iframe></div>
+          <div class="sim-info"><h3>Bending Light</h3><p>See how light refracts and reflects when passing between media.</p><div class="sim-tip"><strong>💡 Try this:</strong> Change the angle of incidence and find the critical angle.</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/bending-light/latest/bending-light_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('Bending Light')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text">Scientia</span></span><span class="sim-tag biology">Biology</span></div>
+          <div class="sim-preview"><iframe data-src="https://phet.colorado.edu/sims/html/john-travoltage/latest/john-travoltage_en.html" allowfullscreen title="John Travoltage"></iframe></div>
+          <div class="sim-info"><h3>John Travoltage</h3><p>Explore static electricity and electron transfer with a fun demo.</p><div class="sim-tip"><strong>💡 Try this:</strong> Rub his foot on the carpet and then touch the doorknob!</div><div class="card-actions"><button class="btn-play" onclick="openSim('https://phet.colorado.edu/sims/html/john-travoltage/latest/john-travoltage_en.html')">▶ Launch</button><button class="btn-quiz" onclick="startQuiz('John Travoltage')">🧠 Quiz</button></div><span class="sim-credit">Powered by PhET · University of Colorado Boulder</span></div>
         </div>
 
       </div>
@@ -337,12 +425,12 @@
     <div class="screen-inner">
       <button class="back-btn" onclick="showScreen('home')">← Back Home</button>
       <div class="section-header"><h2>About Scientia</h2></div>
-      <p class="about-text"><strong>Scientia</strong> (Latin for "knowledge") brings world-class interactive simulations into a clean, distraction-free space. Simulations powered by <a href="https://phet.colorado.edu" target="_blank" rel="noopener">PhET Interactive Simulations</a>, University of ColoradovalidScreen>
+      <p class="about-text"><strong>Scientia</strong> (Latin for "knowledge") brings world-class interactive simulations into a clean, distraction-free space. Simulations powered by <a href="https://phet.colorado.edu" target="_blank" rel="noopener">PhET Interactive Simulations</a>, University of Colorado Boulder.</p>
     </div>
   </section>
 
   <footer>
-    <div class="footer-logo">∫ Scientia</div>
+    <div class="footer-logo">∑ Scientia</div>
     <p>© 2026 Scientia · Powered by <a href="https://phet.colorado.edu" target="_blank" rel="noopener">PhET</a></p>
   </footer>
 
@@ -352,172 +440,562 @@
       <iframe id="modalFrame" src="" allowfullscreen title="Simulation"></iframe>
     </div>
   </div>
-<script>
-const screens = document.querySelectorAll('.screen');
-const validScreens = ['home','subjects','math','physics','chemistry','biology','searchResults','about'];
 
-function showScreen(id) {
-  if (!validScreens.includes(id)) id = 'home';
-  screens.forEach(s => s.classList.remove('active'));
-  const target = document.getElementById(id);
-  if (target) target.classList.add('active');
-  loadSimsFor(id);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (location.hash !== '#' + id) history.pushState({ screen: id }, '', '#' + id);
-  const titles = {
-    home: 'Scientia — Learn Math, Physics, Chemistry & Biology',
-    subjects: 'Subjects · Scientia',
-    math: 'Mathematics · Scientia',
-    physics: 'Physics · Scientia',
-    chemistry: 'Chemistry · Scientia',
-    biology: 'Biology · Scientia',
-    searchResults: 'Search · Scientia',
-    about: 'About · Scientia'
-  };
-  document.title = titles[id] || titles.home;
-}
+  <div id="quizModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header"><span class="sim-brand"><span class="sim-logo">∑</span><span class="sim-brand-text" id="quizTitle">Quiz</span></span><button class="modal-close" onclick="closeQuiz()" aria-label="Close">✕</button></div>
+      <div class="quiz-body">
+        <div class="quiz-progress" id="quizProgress"></div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <button class="quiz-next" id="quizNext" onclick="nextQuizQuestion()">Next →</button>
+      </div>
+    </div>
+  </div>
 
-const simObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const iframe = entry.target;
-      const src = iframe.dataset.src;
-      if (src && !iframe.src) iframe.src = src;
-      simObserver.unobserve(iframe);
-    }
-  });
-}, { rootMargin: '200px' });
+  <script>
+  const screens=document.querySelectorAll('.screen');
+  const validScreens=['home','subjects','math','physics','chemistry','biology','searchResults','about'];
 
-function loadSimsFor(screenId) {
-  const screen = document.getElementById(screenId);
-  if (!screen) return;
-  screen.querySelectorAll('iframe[data-src]').forEach(iframe => simObserver.observe(iframe));
-}
+  function showScreen(id){
+    if(!validScreens.includes(id))id='home';
+    screens.forEach(s=>s.classList.remove('active'));
+    const target=document.getElementById(id);
+    if(target)target.classList.add('active');
+    loadSimsFor(id);
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(location.hash!=='#'+id)history.pushState({screen:id},'','#'+id);
+    const titles={home:'Scientia — Learn Math, Physics, Chemistry & Biology',subjects:'Subjects · Scientia',math:'Mathematics · Scientia',physics:'Physics · Scientia',chemistry:'Chemistry · Scientia',biology:'Biology · Scientia',searchResults:'Search · Scientia',about:'About · Scientia'};
+    document.title=titles[id]||titles.home;
+  }
 
-function openSim(url) {
-  const modal = document.getElementById('simModal');
-  const frame = document.getElementById('modalFrame');
-  frame.src = url;
-  modal.classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeSim() {
-  const modal = document.getElementById('simModal');
-  const frame = document.getElementById('modalFrame');
-  frame.src = '';
-  modal.classList.remove('active');
-  document.body.style.overflow = 'auto';
-}
-
-// ===== SEARCH =====
-const searchInput = document.getElementById('simSearch');
-const searchClear = document.getElementById('searchClear');
-
-function runSearch(q) {
-  q = q.trim().toLowerCase();
-  if (!q) return;
-
-  const results = [];
-  ['math','physics','chemistry','biology'].forEach(sub => {
-    const sec = document.getElementById(sub);
-    if (!sec) return;
-    sec.querySelectorAll('.sim-card').forEach(card => {
-      const title = card.querySelector('h3')?.textContent?.toLowerCase() || '';
-      const desc = card.querySelector('p')?.textContent?.toLowerCase() || '';
-      if (title.includes(q) || desc.includes(q) || sub.includes(q)) {
-        results.push(card);
+  const simObserver=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const iframe=entry.target;
+        const src=iframe.dataset.src;
+        if(src&&!iframe.src)iframe.src=src;
+        simObserver.unobserve(iframe);
       }
     });
-  });
+  },{rootMargin:'200px'});
 
-  const grid = document.getElementById('searchGrid');
-  const empty = document.getElementById('searchEmpty');
-  grid.innerHTML = '';
+  function loadSimsFor(screenId){
+    const screen=document.getElementById(screenId);
+    if(!screen)return;
+    screen.querySelectorAll('iframe[data-src]').forEach(iframe=>simObserver.observe(iframe));
+  }
 
-  if (results.length === 0) {
-    empty.style.display = 'block';
-  } else {
-    empty.style.display = 'none';
-    results.forEach(card => {
-      const clone = card.cloneNode(true);
-      grid.appendChild(clone);
-      const iframe = clone.querySelector('iframe[data-src]');
-      if (iframe) iframe.src = iframe.dataset.src;
+  function openSim(url){
+    const modal=document.getElementById('simModal');
+    const frame=document.getElementById('modalFrame');
+    frame.src=url;
+    modal.classList.add('active');
+    document.body.style.overflow='hidden';
+  }
+  function closeSim(){
+    const modal=document.getElementById('simModal');
+    const frame=document.getElementById('modalFrame');
+    frame.src='';
+    modal.classList.remove('active');
+    document.body.style.overflow='auto';
+  }
+
+  // ===== SEARCH =====
+  const searchInput=document.getElementById('simSearch');
+  const searchClear=document.getElementById('searchClear');
+
+  function runSearch(q){
+    q=q.trim().toLowerCase();
+    if(!q)return;
+    const results=[];
+    ['math','physics','chemistry','biology'].forEach(sub=>{
+      const sec=document.getElementById(sub);
+      if(!sec)return;
+      sec.querySelectorAll('.sim-card').forEach(card=>{
+        const title=card.querySelector('h3')?.textContent?.toLowerCase()||'';
+        const desc=card.querySelector('p')?.textContent?.toLowerCase()||'';
+        if(title.includes(q)||desc.includes(q)||sub.includes(q))results.push(card);
+      });
+    });
+    const grid=document.getElementById('searchGrid');
+    const empty=document.getElementById('searchEmpty');
+    grid.innerHTML='';
+    if(results.length===0){empty.style.display='block';}
+    else{
+      empty.style.display='none';
+      results.forEach(card=>{
+        const clone=card.cloneNode(true);
+        grid.appendChild(clone);
+        const iframe=clone.querySelector('iframe[data-src]');
+        if(iframe)iframe.src=iframe.dataset.src;
+      });
+    }
+    document.getElementById('searchTitle').textContent=`Results for "${q}"`;
+    document.getElementById('searchSub').textContent=`${results.length} simulation${results.length===1?'':'s'} found`;
+    showScreen('searchResults');
+  }
+
+  function clearSearch(){
+    if(searchInput)searchInput.value='';
+    if(searchClear)searchClear.classList.remove('show');
+    showScreen('subjects');
+  }
+
+  if(searchInput){
+    searchInput.addEventListener('input',()=>{
+      const hasText=searchInput.value.trim().length>0;
+      searchClear.classList.toggle('show',hasText);
+    });
+    searchInput.addEventListener('keydown',e=>{
+      if(e.key==='Enter')runSearch(searchInput.value);
+      e.stopPropagation();
     });
   }
 
-  document.getElementById('searchTitle').textContent = `Results for "${q}"`;
-  document.getElementById('searchSub').textContent = `${results.length} simulation${results.length === 1 ? '' : 's'} found`;
-  showScreen('searchResults');
-}
+  // ===== NCTB GRADE FILTER =====
+  const GRADE_MAP={
+    'Fractions Intro':'6-8','Graphing Lines':'6-8','Area Builder':'6-8','Function Builder':'6-8','Equality Explorer':'6-8','Ratio and Proportion':'6-8','Number Line: Integers':'6-8',
+    'Graphing Quadratics':'9-10','Trig Tour':'9-10','Calculus Grapher':'9-10','Curve Fitting':'9-10','Vector Addition':'9-10',
+    'Projectile Motion':'9-10','Energy Skate Park':'6-8','Circuit Construction Kit':'9-10','Pendulum Lab':'6-8','Wave on a String':'6-8','Gravity & Orbits':'6-8','Masses & Springs':'6-8',"Hooke's Law":'9-10',"Faraday's Lab":'9-10','Forces and Motion: Basics':'6-8','Waves Intro':'6-8','Circuit Kit: AC':'9-10',
+    'Build an Atom':'6-8','States of Matter':'6-8','pH Scale':'6-8','Build a Molecule':'6-8','Molecules and Light':'6-8','Under Pressure':'6-8',
+    'Balancing Equations':'9-10','Molecule Shapes':'9-10','Concentration':'9-10','Molecule Polarity':'9-10','Acid-Base Solutions':'9-10','Greenhouse Effect':'9-10',
+    'Density':'6-8','Natural Selection':'6-8','Color Vision':'6-8','Eating & Exercise':'6-8','John Travoltage':'6-8',
+    'Membrane Transport':'9-10','Gene Expression Essentials':'9-10','Neuron':'9-10','Bending Light':'9-10'
+  };
 
-function clearSearch() {
-  if (searchInput) searchInput.value = '';
-  if (searchClear) searchClear.classList.remove('show');
-  showScreen('subjects');
-}
+  function applyGrades(){
+    document.querySelectorAll('.sim-card').forEach(card=>{
+      const title=card.querySelector('h3')?.textContent?.trim();
+      if(title&&GRADE_MAP[title])card.dataset.grade=GRADE_MAP[title];
+    });
+  }
 
-if (searchInput) {
-  searchInput.addEventListener('input', () => {
-    const hasText = searchInput.value.trim().length > 0;
-    searchClear.classList.toggle('show', hasText);
+  function filterByGrade(grade,btn){
+    const activeScreen=document.querySelector('.screen.active');
+    if(!activeScreen)return;
+    activeScreen.querySelectorAll('.grade-btn').forEach(b=>b.classList.remove('active'));
+    if(btn)btn.classList.add('active');
+    activeScreen.querySelectorAll('.sim-card').forEach(card=>{
+      const g=card.dataset.grade||'6-8';
+      card.style.display=(grade==='all'||g===grade)?'':'none';
+    });
+  }
+
+  // ===== RANDOMIZED QUIZ ENGINE =====
+  const QUIZ_BANK={
+    'Fractions Intro':[
+      {q:'What fraction is shaded if 2 out of 4 equal parts are colored?',o:['1/2','1/4','2/3','3/4'],a:0},
+      {q:'Which fraction is an improper fraction?',o:['5/4','1/2','2/5','3/8'],a:0},
+      {q:'1/2 is equivalent to which fraction?',o:['2/4','1/3','2/3','3/5'],a:0},
+      {q:'What is 3/4 as a decimal?',o:['0.75','0.34','0.43','0.75%'],a:0}
+    ],
+    'Graphing Lines':[
+      {q:'In y = mx + b, what does m represent?',o:['Slope','Y-intercept','X-intercept','Origin'],a:0},
+      {q:'If slope m = 2, what happens as x increases by 1?',o:['y increases by 2','y decreases by 2','y stays same','y doubles'],a:0},
+      {q:'What is the slope of a horizontal line?',o:['0','1','-1','Undefined'],a:0},
+      {q:'In y = 3x + 5, what is the y-intercept?',o:['5','3','-5','0'],a:0}
+    ],
+    'Area Builder':[
+      {q:'What is the area of a 4×3 rectangle?',o:['12 units²','7 units²','14 units²','16 units²'],a:0},
+      {q:'Two shapes with same area 12 can have different:',o:['Perimeters','Areas','Units','Colors'],a:0},
+      {q:'Perimeter of a 5×2 rectangle is:',o:['14','10','7','12'],a:0},
+      {q:'Area of a square with side 6 is:',o:['36','24','12','18'],a:0}
+    ],
+    'Graphing Quadratics':[
+      {q:'What shape is the graph of a quadratic function?',o:['Parabola','Straight line','Circle','Hyperbola'],a:0},
+      {q:'If a < 0 in y = ax² + bx + c, the parabola opens:',o:['Downward','Upward','Left','Right'],a:0},
+      {q:'The highest or lowest point of a parabola is called:',o:['Vertex','Root','Axis','Slope'],a:0},
+      {q:'How many x-intercepts can a quadratic have at most?',o:['2','1','3','Infinite'],a:0}
+    ],
+    'Trig Tour':[
+      {q:'What is sin(90°)?',o:['1','0','-1','0.5'],a:0},
+      {q:'What is cos(0°)?',o:['1','0','-1','0.5'],a:0},
+      {q:'On the unit circle, the radius is:',o:['1','2','π','0'],a:0},
+      {q:'tan(45°) equals:',o:['1','0','√2','0.5'],a:0}
+    ],
+    'Function Builder':[
+      {q:'If input 2 gives output 5 and input 3 gives 7, rule could be:',o:['2x + 1','x + 3','3x - 1','x² + 1'],a:0},
+      {q:'A function takes an input and produces:',o:['One output','Two outputs','No output','Random output'],a:0},
+      {q:'If f(x) = x², what is f(4)?',o:['16','8','4','12'],a:0},
+      {q:'If f(x) = 2x, what is f(0)?',o:['0','2','1','-2'],a:0}
+    ],
+    'Calculus Grapher':[
+      {q:'The derivative of position with respect to time is:',o:['Velocity','Mass','Force','Area'],a:0},
+      {q:'The derivative of x² is:',o:['2x','x','x²','2'],a:0},
+      {q:'The integral of a function represents:',o:['Area under curve','Slope','Vertex','Root'],a:0},
+      {q:'The derivative of a constant is:',o:['0','1','Constant','Undefined'],a:0}
+    ],
+    'Curve Fitting':[
+      {q:'Curve fitting is used to find:',o:['Best line/curve through data','Random points','Circles only','Exact primes'],a:0},
+      {q:'A straight-line fit is called:',o:['Linear regression','Quadratic fit','Exponential fit','Trig fit'],a:0},
+      {q:'If data curves upward strongly, best fit may be:',o:['Quadratic/Exponential','Constant line','Horizontal line','Vertical line'],a:0},
+      {q:'A good fit minimizes:',o:['Distance to points','Number of points','Graph size','Slope'],a:0}
+    ],
+    'Vector Addition':[
+      {q:'Two perpendicular vectors of 3 and 4 have resultant:',o:['5','7','1','12'],a:0},
+      {q:'Vectors have both:',o:['Magnitude and direction','Only size','Only color','Only time'],a:0},
+      {q:'Adding a 5N vector and 5N opposite vector gives:',o:['0N','10N','5N','25N'],a:0},
+      {q:'Head-to-tail method is used to:',o:['Add vectors','Multiply scalars','Find area','Measure mass'],a:0}
+    ],
+    'Equality Explorer':[
+      {q:'In an equation, adding same number to both sides:',o:['Keeps equality','Breaks equality','Only changes left','Doubles right'],a:0},
+      {q:'If x + 3 = 7, then x equals:',o:['4','10','3','7'],a:0},
+      {q:'Balance scale represents:',o:['Equality','Inequality','Multiplication only','Division only'],a:0},
+      {q:'If 2x = 10, x is:',o:['5','20','2','8'],a:0}
+    ],
+    'Ratio and Proportion':[
+      {q:'If ratio is 2:3 and first part is 4, second is:',o:['6','8','3','12'],a:0},
+      {q:'Equivalent ratio to 1:2 is:',o:['3:6','2:3','1:3','4:6'],a:0},
+      {q:'Ratio 4:8 simplified is:',o:['1:2','2:1','4:8','1:4'],a:0},
+      {q:'Proportion means two ratios are:',o:['Equal','Opposite','Zero','Negative'],a:0}
+    ],
+    'Number Line: Integers':[
+      {q:'On a number line, -3 is to the ___ of 0.',o:['Left','Right','Top','Bottom'],a:0},
+      {q:'Which is greater: -5 or -2?',o:['-2','-5','Equal','None'],a:0},
+      {q:'Adding -4 moves how on number line?',o:['Left','Right','Up','Stays'],a:0},
+      {q:'Distance from 0 to -6 is:',o:['6','-6','0','12'],a:0}
+    ],
+
+    'Projectile Motion':[
+      {q:'Ignoring air resistance, the farthest range is near angle:',o:['45°','30°','60°','90°'],a:0},
+      {q:'Horizontal velocity of a projectile (no air) is:',o:['Constant','Increasing','Decreasing to 0','Zero'],a:0},
+      {q:'Vertical acceleration due to gravity is:',o:['9.8 m/s² downward','0','Constant upward','Equal to speed'],a:0},
+      {q:'At highest point, vertical velocity is:',o:['0','Maximum','Equal to horizontal','Negative'],a:0}
+    ],
+    'Energy Skate Park':[
+      {q:'Total mechanical energy stays constant if:',o:['No friction','Friction on','Mass doubled','Speed zero'],a:0},
+      {q:'At highest point on track, energy is mostly:',o:['Potential','Kinetic','Thermal','Electrical'],a:0},
+      {q:'As skater goes down, potential energy converts to:',o:['Kinetic','Chemical','Nuclear','Sound only'],a:0},
+      {q:'Friction turns energy into:',o:['Heat','Mass','Light only','Gravity'],a:0}
+    ],
+    'Circuit Construction Kit':[
+      {q:'In a series circuit, current is:',o:['Same everywhere','Zero in middle','Only in bulb','Doubled'],a:0},
+      {q:'Ohm’s Law is:',o:['V = IR','V = I/R','R = VI','I = VR'],a:0},
+      {q:'Adding bulbs in parallel makes total resistance:',o:['Lower','Higher','Infinite','Zero'],a:0},
+      {q:'Ammeter measures:',o:['Current','Voltage','Resistance','Power'],a:0}
+    ],
+    'Pendulum Lab':[
+      {q:'Pendulum period mainly depends on:',o:['Length','Mass','Color','Material'],a:0},
+      {q:'Longer pendulum swings:',o:['Slower','Faster','Same','Stops'],a:0},
+      {q:'Mass of bob affects period:',o:['Not significantly','Doubles it','Halves it','Squares it'],a:0},
+      {q:'One full swing back and forth is called:',o:['Period','Frequency','Amplitude','Wave'],a:0}
+    ],
+    'Wave on a String':[
+      {q:'Wave speed depends on:',o:['Medium/tension','Amplitude only','Color','Length only'],a:0},
+      {q:'Fixed end reflects wave with:',o:['Inverted phase','Same phase','No reflection','Double amplitude'],a:0},
+      {q:'When waves cancel out, it is:',o:['Destructive interference','Constructive','Reflection','Refraction'],a:0},
+      {q:'Higher frequency means:',o:['Shorter wavelength','Longer wavelength','Lower speed','No wave'],a:0}
+    ],
+    'Gravity & Orbits':[
+      {q:'Gravity between two masses increases if:',o:['Mass increases','Distance increases','Speed increases','Color changes'],a:0},
+      {q:'Gravity decreases when distance:',o:['Increases','Decreases','Stays same','Doubles mass'],a:0},
+      {q:'Orbit occurs when gravity provides:',o:['Centripetal force','Friction','Tension','Magnetism'],a:0},
+      {q:'Moon orbits Earth because of:',o:['Gravity','Wind','Magnetism only','Light'],a:0}
+    ],
+    'Masses & Springs':[
+      {q:'Hooke’s Law: F = kx, where k is:',o:['Spring constant','Mass','Time','Force'],a:0},
+      {q:'Doubling mass on a spring increases:',o:['Stretch','Spring constant','Length zero','Frequency zero'],a:0},
+      {q:'Spring force is proportional to:',o:['Displacement','Time²','Color','Volume'],a:0},
+      {q:'Oscillation of mass-spring is:',o:['Periodic','Random','Constant','One-way'],a:0}
+    ],
+    "Hooke's Law":[
+      {q:'The graph of Force vs Extension is:',o:['Straight line through origin','Parabola','Circle','Curve down'],a:0},
+      {q:'Elastic limit is where spring:',o:['Stops behaving linearly','Breaks instantly','Doubles mass','Freezes'],a:0},
+      {q:'Unit of spring constant k is:',o:['N/m','kg','m/s','J'],a:0},
+      {q:'If extension doubles, force:',o:['Doubles','Halves','Stays same','Squares'],a:0}
+    ],
+    "Faraday's Lab":[
+      {q:'Electromagnetic induction produces voltage by:',o:['Changing magnetic flux','Heating coil','Freezing magnet','Adding mass'],a:0},
+      {q:'Moving magnet faster into coil makes voltage:',o:['Higher','Lower','Zero','Negative only'],a:0},
+      {q:'A bar magnet has:',o:['North and South poles','Only North','Only South','No poles'],a:0},
+      {q:'Faraday’s law relates to:',o:['Changing magnetic field','Constant light','Mass','Sound'],a:0}
+    ],
+    'Forces and Motion: Basics':[
+      {q:'Newton’s first law says an object stays at rest unless:',o:['Net force acts','Time passes','It is colorful','Mass changes'],a:0},
+      {q:'Net force = mass ×',o:['Acceleration','Speed','Time','Volume'],a:0},
+      {q:'Friction force acts:',o:['Opposite to motion','Same as motion','Up only','Random'],a:0},
+      {q:'More mass needs ___ force for same acceleration:',o:['More','Less','Same','Zero'],a:0}
+    ],
+    'Waves Intro':[
+      {q:'Sound is a ___ wave.',o:['Longitudinal','Transverse','Electromagnetic','Light'],a:0},
+      {q:'Light is a ___ wave.',o:['Transverse','Longitudinal','Sound','Mechanical'],a:0},
+      {q:'Amplitude relates to:',o:['Height/energy','Speed','Wavelength only','Period only'],a:0},
+      {q:'Frequency is measured in:',o:['Hertz (Hz)','Meters','Seconds','Newtons'],a:0}
+    ],
+    'Circuit Kit: AC':[
+      {q:'AC stands for:',o:['Alternating Current','Always Current','Atomic Current','Active Charge'],a:0},
+      {q:'In AC, current direction:',o:['Reverses periodically','Never changes','Goes only up','Is zero'],a:0},
+      {q:'Transformer works with:',o:['AC','DC only','Static charge','Light'],a:0},
+      {q:'Frequency of mains AC in BD is:',o:['50 Hz','60 Hz','100 Hz','1 Hz'],a:0}
+    ],
+
+    'Build an Atom':[
+      {q:'Protons are found in the:',o:['Nucleus','Electron cloud','Outside','Nowhere'],a:0},
+      {q:'Atomic number equals number of:',o:['Protons','Neutrons','Electrons only','Shells'],a:0},
+      {q:'Isotopes differ in number of:',o:['Neutrons','Protons','Electrons','Charges'],a:0},
+      {q:'Electrons carry ___ charge.',o:['Negative','Positive','Neutral','Double'],a:0}
+    ],
+    'States of Matter':[
+      {q:'Particles in a solid:',o:['Vibrate in fixed positions','Move freely','Fly apart','Disappear'],a:0},
+      {q:'Gas particles are:',o:['Far apart & fast','Tightly packed','Stationary','Liquid'],a:0},
+      {q:'Melting changes solid to:',o:['Liquid','Gas','Plasma','Atom'],a:0},
+      {q:'Evaporation happens when liquid becomes:',o:['Gas','Solid','Ice','Plasma'],a:0}
+    ],
+    'pH Scale':[
+      {q:'pH 7 is:',o:['Neutral','Acidic','Basic','Strong acid'],a:0},
+      {q:'pH less than 7 is:',o:['Acidic','Basic','Neutral','Alkaline'],a:0},
+      {q:'Lemon juice has pH around:',o:['2','7','10','14'],a:0},
+      {q:'Soap is usually:',o:['Basic','Acidic','Neutral','Strong acid'],a:0}
+    ],
+    'Balancing Equations':[
+      {q:'In 2H₂ + O₂ → 2H₂O, atoms are:',o:['Balanced','Unbalanced','Missing O','Impossible'],a:0},
+      {q:'Mass is conserved in:',o:['Balanced equations','Unbalanced','Only liquids','Only gases'],a:0},
+      {q:'Coefficients show number of:',o:['Molecules','Protons','Colors','Shells'],a:0},
+      {q:'H₂ + O₂ → H₂O must be balanced as:',o:['2H₂ + O₂ → 2H₂O','H₂ + O₂ → H₂O','3H₂ + O₂ → H₂O','H₂ + 2O₂ → H₂O'],a:0}
+    ],
+    'Molecule Shapes':[
+      {q:'Water (H₂O) has bond angle near:',o:['104.5°','180°','90°','60°'],a:0},
+      {q:'CO₂ is a ___ molecule.',o:['Linear','Bent','Tetrahedral','Pyramidal'],a:0},
+      {q:'Methane (CH₄) shape is:',o:['Tetrahedral','Linear','Flat','Circle'],a:0},
+      {q:'Lone pairs affect:',o:['Molecular shape','Mass','Color','Gravity'],a:0}
+    ],
+    'Build a Molecule':[
+      {q:'H₂O is made of:',o:['2 H and 1 O','1 H and 2 O','2 H and 2 O','3 H and 1 O'],a:0},
+      {q:'CO₂ contains:',o:['1 C and 2 O','2 C and 1 O','1 C and 1 O','3 C and 2 O'],a:0},
+      {q:'O₂ is a molecule of:',o:['Oxygen','Carbon','Water','Hydrogen'],a:0},
+      {q:'Atoms join by:',o:['Chemical bonds','Gravity','Friction','Light'],a:0}
+    ],
+    'Concentration':[
+      {q:'Molarity is moles of solute per:',o:['Liter of solution','Gram of water','Molecule','Second'],a:0},
+      {q:'Adding water ___ concentration.',o:['Decreases','Increases','Keeps same','Doubles'],a:0},
+      {q:'More solute in same volume makes solution:',o:['More concentrated','Less concentrated','Neutral','Solid'],a:0},
+      {q:'Evaporating water makes concentration:',o:['Higher','Lower','Zero','Unchanged'],a:0}
+    ],
+    'Molecule Polarity':[
+      {q:'A polar molecule has:',o:['Uneven charge distribution','Equal charge','No atoms','No bonds'],a:0},
+      {q:'Water is a ___ molecule.',o:['Polar','Nonpolar','Metallic','Ionic'],a:0},
+      {q:'Electronegativity means ability to:',o:['Attract electrons','Attract protons','Repel neutrons','Emit light'],a:0},
+      {q:'CO₂ is generally:',o:['Nonpolar','Polar','Ionic','Metallic'],a:0}
+    ],
+    'Acid-Base Solutions':[
+      {q:'Strong acid completely:',o:['Ionizes in water','Freezes','Evaporates','Neutralizes itself'],a:0},
+      {q:'Weak acid ionizes:',o:['Partially','Completely','Never','Explosively'],a:0},
+      {q:'H⁺ ions make a solution:',o:['Acidic','Basic','Neutral','Solid'],a:0},
+      {q:'OH⁻ ions make a solution:',o:['Basic','Acidic','Neutral','Gas'],a:0}
+    ],
+    'Molecules and Light':[
+      {q:'CO₂ absorbs which light strongly?',o:['Infrared','Pure blue only','Gamma','X-ray only'],a:0},
+      {q:'Visible light is part of:',o:['Electromagnetic spectrum','Sound waves','Nuclear force','Gravity'],a:0},
+      {q:'Shorter wavelength means:',o:['Higher energy','Lower energy','No energy','More mass'],a:0},
+      {q:'Greenhouse gases absorb:',o:['Infrared radiation','Sound','Gravity','Magnetism'],a:0}
+    ],
+    'Under Pressure':[
+      {q:'Pressure = Force ÷',o:['Area','Mass','Time','Speed'],a:0},
+      {q:'Deeper in water, pressure:',o:['Increases','Decreases','Stays same','Zero'],a:0},
+      {q:'Pressure unit is:',o:['Pascal','Newton','Joule','Watt'],a:0},
+      {q:'Air pressure at sea level is about:',o:['101 kPa','1 Pa','10 N','0'],a:0}
+    ],
+    'Greenhouse Effect':[
+      {q:'Greenhouse gases trap:',o:['Heat (infrared)','Cold','Sound','Wind'],a:0},
+      {q:'Main greenhouse gas from burning fuel:',o:['CO₂','O₂','N₂','He'],a:0},
+      {q:'More greenhouse gases cause:',o:['Global warming','Ice age','No change','Less sunlight'],a:0},
+      {q:'Atmosphere is like a:',o:['Blanket around Earth','Solid wall','Vacuum tube','Mirror only'],a:0}
+    ],
+
+    'Density':[
+      {q:'Density = Mass ÷',o:['Volume','Time','Force','Area'],a:0},
+      {q:'An object floats if its density is ___ than fluid:',o:['Less','More','Equal to gravity','Zero'],a:0},
+      {q:'Unit of density is:',o:['kg/m³','m/s','N','J'],a:0},
+      {q:'Same mass in smaller volume means density is:',o:['Higher','Lower','Same','Zero'],a:0}
+    ],
+    'Membrane Transport':[
+      {q:'Diffusion moves particles from ___ concentration.',o:['High to low','Low to high','Zero to zero','Random only'],a:0},
+      {q:'Osmosis is diffusion of:',o:['Water','Salt only','Oil','Gas'],a:0},
+      {q:'Cell membrane is:',o:['Selectively permeable','Solid metal','Completely open','Impermeable'],a:0},
+      {q:'Active transport needs:',o:['Energy (ATP)','Nothing','Gravity','Light only'],a:0}
+    ],
+    'Gene Expression Essentials':[
+      {q:'DNA stores:',o:['Genetic instructions','Only water','Energy','Sound'],a:0},
+      {q:'mRNA carries info from DNA to:',o:['Ribosome','Nucleus','Membrane','Cell wall'],a:0},
+      {q:'Proteins are made of:',o:['Amino acids','Glucose','Fat only','Water'],a:0},
+      {q:'Transcription makes:',o:['mRNA','Protein','Lipid','Sugar'],a:0}
+    ],
+    'Natural Selection':[
+      {q:'Natural selection acts on:',o:['Variation in traits','Random color only','Gravity','Light only'],a:0},
+      {q:'Better adapted organisms:',o:['Survive and reproduce more','Die faster','Never mutate','Change instantly'],a:0},
+      {q:'Mutations create:',o:['New genetic variation','Identical clones','No changes','Only diseases'],a:0},
+      {q:'Over time, selection can lead to:',o:['Evolution/adaptation','Zero change','Instant extinction','Solid rock'],a:0}
+    ],
+    'Neuron':[
+      {q:'Neurons send signals using:',o:['Electrical impulses + ions','Sound','Water','Gravity'],a:0},
+      {q:'Main ions in action potential:',o:['Na⁺ and K⁺','Fe and Cu','O₂ only','C only'],a:0},
+      {q:'A stimulus causes a neuron to:',o:['Fire an impulse','Freeze','Disappear','Turn green'],a:0},
+      {q:'Myelin helps signal travel:',o:['Faster','Slower','Zero','Backward'],a:0}
+    ],
+    'Color Vision':[
+      {q:'Human eyes detect three main colors:',o:['Red, Green, Blue','Red, Yellow, Black','Blue, White, Pink','Green only'],a:0},
+      {q:'Red + Green light makes:',o:['Yellow','Blue','Purple','Black'],a:0},
+      {q:'Color blindness means missing/weak:',o:['Cone cells','Rods only','Cornea','Lens'],a:0},
+      {q:'Rod cells mainly help with:',o:['Dim light / black-white','Bright colors','UV only','Heat'],a:0}
+    ],
+    'Eating & Exercise':[
+      {q:'Energy in food is measured in:',o:['Calories','Meters','Volts','Newtons'],a:0},
+      {q:'More exercise burns:',o:['More calories','Less calories','No energy','Only water'],a:0},
+      {q:'A balanced diet includes:',o:['Carbohydrates, proteins, fats, vitamins','Only sugar','Only water','Only fat'],a:0},
+      {q:'BMI is a measure related to:',o:['Body weight & height','Blood type','Eye color','Hair length'],a:0}
+    ],
+    'Bending Light':[
+      {q:'Refraction is bending of light when it:',o:['Changes medium','Stops','Reflects only','Turns black'],a:0},
+      {q:'Light bends toward normal when entering:',o:['Denser medium','Less dense','Vacuum','Mirror'],a:0},
+      {q:'Refractive index of air is near:',o:['1','2','0','100'],a:0},
+      {q:'Total internal reflection occurs when light hits:',o:['Boundary at critical angle','Mirror only','Water only','Vacuum'],a:0}
+    ],
+    'John Travoltage':[
+      {q:'Static electricity builds from:',o:['Transfer of electrons','Transfer of protons','Gravity','Sound'],a:0},
+      {q:'Rubbing feet on carpet causes:',o:['Electron transfer','Nuclear fusion','Ice formation','Lightning only'],a:0},
+      {q:'Like charges:',o:['Repel','Attract','Neutralize','Disappear'],a:0},
+      {q:'Static shock happens when charges:',o:['Discharge/jump','Freeze','Become mass','Vanish to gravity'],a:0}
+    ]
+  };
+
+  function shuffle(arr){
+    const a=arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+
+  let quizState={list:[],idx:0,score:0,title:''};
+
+  function startQuiz(title){
+    const bank=QUIZ_BANK[title];
+    if(!bank){return;}
+    const picked=shuffle(bank).slice(0,3).map(item=>{
+      const correctText=item.o[item.a];
+      const shuffledOpts=shuffle(item.o);
+      const newCorrect=shuffledOpts.indexOf(correctText);
+      return {q:item.q,o:shuffledOpts,a:newCorrect};
+    });
+    quizState={list:picked,idx:0,score:0,title};
+    document.getElementById('quizTitle').textContent=title;
+    document.getElementById('quizModal').classList.add('active');
+    document.body.style.overflow='hidden';
+    renderQuiz();
+  }
+
+  function renderQuiz(){
+    const q=quizState.list[quizState.idx];
+    if(!q){return finishQuiz();}
+    document.getElementById('quizProgress').textContent=`Question ${quizState.idx+1} of ${quizState.list.length}`;
+    document.getElementById('quizQuestion').textContent=q.q;
+    document.getElementById('quizFeedback').textContent='';
+    const nextBtn=document.getElementById('quizNext');
+    nextBtn.classList.remove('show');
+    const optsWrap=document.getElementById('quizOptions');
+    optsWrap.innerHTML='';
+    const letters=['A','B','C','D'];
+    q.o.forEach((optText,i)=>{
+      const btn=document.createElement('button');
+      btn.className='quiz-opt';
+      btn.textContent=`${letters[i]}. ${optText}`;
+      btn.onclick=()=>answerQuiz(i,btn);
+      optsWrap.appendChild(btn);
+    });
+  }
+
+  function answerQuiz(pickedIdx,btnEl){
+    const q=quizState.list[quizState.idx];
+    const allBtns=document.querySelectorAll('#quizOptions .quiz-opt');
+    allBtns.forEach(b=>b.disabled=true);
+    if(pickedIdx===q.a){
+      btnEl.classList.add('correct');
+      quizState.score++;
+      document.getElementById('quizFeedback').textContent='✅ Correct!';
+    }else{
+      btnEl.classList.add('wrong');
+      allBtns[q.a].classList.add('correct');
+      document.getElementById('quizFeedback').textContent='❌ Not quite — green is the right answer.';
+    }
+    const nextBtn=document.getElementById('quizNext');
+    nextBtn.textContent=(quizState.idx===quizState.list.length-1)?'See Score 🏆':'Next →';
+    nextBtn.classList.add('show');
+  }
+
+  function nextQuizQuestion(){
+    quizState.idx++;
+    if(quizState.idx>=quizState.list.length){finishQuiz();}
+    else{renderQuiz();}
+  }
+
+  function finishQuiz(){
+    const total=quizState.list.length;
+    const score=quizState.score;
+    document.getElementById('quizProgress').textContent='Quiz Complete';
+    document.getElementById('quizQuestion').textContent=`You scored ${score} / ${total}!`;
+    document.getElementById('quizOptions').innerHTML='';
+    document.getElementById('quizFeedback').textContent=score===total?'🎉 Perfect score!':'Great effort — try again for a perfect score!';
+    const nextBtn=document.getElementById('quizNext');
+    nextBtn.textContent='🔄 Try Again';
+    nextBtn.classList.add('show');
+    nextBtn.onclick=()=>startQuiz(quizState.title);
+  }
+
+  function closeQuiz(){
+    document.getElementById('quizModal').classList.remove('active');
+    document.body.style.overflow='auto';
+    const nextBtn=document.getElementById('quizNext');
+    nextBtn.textContent='Next →';
+    nextBtn.onclick=nextQuizQuestion;
+  }
+
+  // ===== EVENTS =====
+  window.addEventListener('popstate',e=>{
+    const id=(e.state&&e.state.screen)||location.hash.replace('#','')||'home';
+    showScreen(id);
   });
-  searchInput.addEventListener('keydown', e => {
-    if (e.key === 'Enter') runSearch(searchInput.value);
-    e.stopPropagation();
+
+  document.addEventListener('DOMContentLoaded',()=>{
+    applyGrades();
+    const initial=location.hash.replace('#','')||'home';
+    showScreen(initial);
   });
-}
 
-// ===== EVENTS =====
-window.addEventListener('popstate', e => {
-  const id = (e.state && e.state.screen) || location.hash.replace('#', '') || 'home';
-  showScreen(id);
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-  const initial = location.hash.replace('#', '') || 'home';
-  showScreen(initial);
-});
-
-document.addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-  if (e.key === 'Escape') closeSim();
-  if (e.key === '1') showScreen('math');
-  if (e.key === '2') showScreen('physics');
-  if (e.key === '3') showScreen('chemistry');
-  if (e.key === '4') showScreen('biology');
-  if (e.key === 'h' || e.key === 'H') showScreen('home');
-  if (e.key === 's' || e.key === 'S') showScreen('subjects');
-});
-
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.body.classList.add('reduce-motion');
-}
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+  document.addEventListener('keydown',e=>{
+    if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+    if(e.key==='Escape'){closeSim();closeQuiz();}
+    if(e.key==='1')showScreen('math');
+    if(e.key==='2')showScreen('physics');
+    if(e.key==='3')showScreen('chemistry');
+    if(e.key==='4')showScreen('biology');
+    if(e.key==='h'||e.key==='H')showScreen('home');
+    if(e.key==='s'||e.key==='S')showScreen('subjects');
   });
-}
 
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
-  const btn = document.getElementById('installBtn');
-  if (btn) btn.style.display = 'inline-block';
-});
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+  }
 
-function installScientia() {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  deferredPrompt.userChoice.then(() => {
-    deferredPrompt = null;
-    const btn = document.getElementById('installBtn');
-    if (btn) btn.style.display = 'none';
+  let deferredPrompt=null;
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();
+    deferredPrompt=e;
+    const btn=document.getElementById('installBtn');
+    if(btn)btn.style.display='inline-block';
   });
-}
-</script>
+
+  function installScientia(){
+    if(!deferredPrompt)return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(()=>{
+      deferredPrompt=null;
+      const btn=document.getElementById('installBtn');
+      if(btn)btn.style.display='none';
+    });
+  }
+  </script>
 </body>
-  </html>
+</html>
